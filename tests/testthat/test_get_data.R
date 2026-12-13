@@ -1,89 +1,51 @@
-testthat::test_that("load_player_info() works", {
-  player_info_data_2025 <- load_player_info(2023)
-  testthat::expect_type(player_info_data_2025, "list")
-  testthat::expect_true(nrow(player_info_data_2025) != 0)
+test_that("an invalid league errors before any download", {
+  for (league in list("nba", NULL, c("mlv", "lovb"), 2023)) {
+    expect_error(load_schedule(league), "league must be one of")
+  }
 })
 
-testthat::test_that("load_aupvb_leaderboards() works", {
-  leaderboards_data_2025 <- load_aupvb_leaderboards(2023)
-  testthat::expect_type(leaderboards_data_2025, "list")
-  testthat::expect_true(nrow(leaderboards_data_2025) != 0)
+test_that("'au' and upper case resolve to aupvb, and seasons filter", {
+  skip_on_cran()
+  skip_if_offline()
+  x <- load_schedule("AU", 2025)
+  expect_gt(nrow(x), 0)
+  expect_equal(unique(x$league), "aupvb")
+  expect_equal(unique(x$season), 2025L)
+  expect_s3_class(x, "tbl_df")
 })
 
-testthat::test_that("load_aupvb_pbp() works", {
-  pbp_data_2025 <- load_aupvb_pbp(2023)
-  testthat::expect_type(pbp_data_2025, "list")
-  testthat::expect_true(nrow(pbp_data_2025) != 0)
+test_that("loaders work through lapply and do.call", {
+  skip_on_cran()
+  skip_if_offline()
+  out <- lapply(c("mlv", "lovb"), load_schedule)
+  expect_equal(vapply(out, function(x) unique(x$league), ""), c("mlv", "lovb"))
+  expect_gt(nrow(do.call(load_team_staff, list("mlv", 2025))), 0)
 })
 
-testthat::test_that("load_lovb_schedule() works", {
-  schedule_data_2025 <- load_lovb_schedule(2025)
-  testthat::expect_type(schedule_data_2025, "list")
-  testthat::expect_true(nrow(schedule_data_2025) != 0)
+test_that("seasons without data warn and the rest are returned", {
+  skip_on_cran()
+  skip_if_offline()
+  expect_warning(x <- load_officials("lovb", c(2023, 2025)), "2023")
+  expect_equal(unique(x$season), 2025L)
 })
 
-testthat::test_that("load_lovb_officials() works", {
-  officials_data_2025 <- load_lovb_officials(2025)
-  testthat::expect_type(officials_data_2025, "list")
-  testthat::expect_true(nrow(officials_data_2025) != 0)
+test_that("seasons are not capped at the current calendar year", {
+  skip_on_cran()
+  skip_if_offline()
+  next_year <- as.integer(format(Sys.Date(), "%Y")) + 1L
+  expect_no_error(suppressWarnings(load_schedule("lovb", next_year)))
+  x <- load_schedule("lovb")
+  expect_equal(nrow(load_schedule("lovb", unique(x$season))), nrow(x))
 })
 
-testthat::test_that("load_lovb_pbp() works", {
-  pbp_data_2025 <- load_lovb_pbp(2025)
-  testthat::expect_type(pbp_data_2025, "list")
-  testthat::expect_true(nrow(pbp_data_2025) != 0)
-})
-
-testthat::test_that("load_lovb_player_info() works", {
-  player_info_data_2025 <- load_lovb_player_info(2025)
-  testthat::expect_type(player_info_data_2025, "list")
-  testthat::expect_true(nrow(player_info_data_2025) != 0)
-})
-
-testthat::test_that("load_lovb_team_staff() works", {
-  team_staff_data_2025 <- load_lovb_team_staff(2025)
-  testthat::expect_type(team_staff_data_2025, "list")
-  testthat::expect_true(nrow(team_staff_data_2025) != 0)
-})
-
-testthat::test_that("load_lovb_events_log() works", {
-  events_log_data_2025 <- load_lovb_events_log(2025)
-  testthat::expect_type(events_log_data_2025, "list")
-  testthat::expect_true(nrow(events_log_data_2025) != 0)
-})
-
-testthat::test_that("load_mlv_schedule() works", {
-  schedule_data_2025 <- load_mlv_schedule(2025)
-  testthat::expect_type(schedule_data_2025, "list")
-  testthat::expect_true(nrow(schedule_data_2025) != 0)
-})
-
-testthat::test_that("load_officials() works", {
-  officials_data_2025 <- load_mlv_officials(2025)
-  testthat::expect_type(officials_data_2025, "list")
-  testthat::expect_true(nrow(officials_data_2025) != 0)
-})
-
-testthat::test_that("load_pbp() works", {
-  pbp_data_2025 <- load_pbp("mlv", 2025)
-  testthat::expect_type(pbp_data_2025, "list")
-  testthat::expect_true(nrow(pbp_data_2025) != 0)
-})
-
-testthat::test_that("load_mlv_player_info() works", {
-  player_info_data_2025 <- load_player_info("au", 2025)
-  testthat::expect_type(player_info_data_2025, "list")
-  testthat::expect_true(nrow(player_info_data_2025) != 0)
-})
-
-testthat::test_that("load_team_staff() works", {
-  team_staff_data_2025 <- load_team_staff("lovb", 2025)
-  testthat::expect_type(team_staff_data_2025, "list")
-  testthat::expect_true(nrow(team_staff_data_2025) != 0)
-})
-
-testthat::test_that("load_events_log() works", {
-  events_log_data_2025 <- load_events_log("mlv", 2025)
-  testthat::expect_type(events_log_data_2025, "list")
-  testthat::expect_true(nrow(events_log_data_2025) != 0)
+test_that("every loader returns data", {
+  skip_on_cran()
+  skip_if_offline()
+  loaders <- list(
+    load_schedule, load_sets, load_officials, load_pbp, load_player_info,
+    load_player_boxscore, load_team_boxscore, load_team_staff, load_events_log
+  )
+  for (load in loaders) {
+    expect_gt(nrow(load("mlv", 2025)), 0)
+  }
 })

@@ -2,11 +2,6 @@
 title: "How to use `rvolleydata`"
 author: "Matthew Chow"
 date: "`r Sys.Date()`"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{rvolleydata-how-to-use}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
@@ -46,8 +41,17 @@ Each function has an identical signature where the user specifies their league o
 Use `load_schedule` to access league schedules.
 
 ```{r schedule}
-schedule <- load_schedule("au", 2025)
+schedule <- load_schedule("aupvb", 2025)
 glimpse(schedule)
+```
+
+### Sets
+
+Use `load_sets` to access per-set data: starting lineups by court zone, points scored, who served first, and set timing.
+
+```{r sets}
+sets <- load_sets("mlv", 2025)
+glimpse(sets)
 ```
 <!-- ### Leaderboards -->
 
@@ -81,7 +85,7 @@ glimpse(officials)
 Use `load_player_info` to access player information.
 
 ```{r boxscores}
-player_info <- load_player_info("au", 2025)
+player_info <- load_player_info("aupvb", 2025)
 glimpse(player_info)
 ```
 
@@ -108,7 +112,7 @@ glimpse(events_log)
 Use `load_player_boxscore` to access player boxscore data.
 
 ```{r player_boxscores}
-player_boxscores <- load_player_boxscore("au", 2025)
+player_boxscores <- load_player_boxscore("aupvb", 2025)
 glimpse(player_boxscores)
 ```
 

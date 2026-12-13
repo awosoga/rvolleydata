@@ -7,27 +7,34 @@
 load_team_staff(league = NULL, seasons = NULL)
 }
 \arguments{
-\item{league}{A string specifying which of "mlv", "lovb", or "au" to load data for.}
+\item{league}{A string, case ignored: \code{"mlv"} (Major League Volleyball,
+2024 onward), \code{"lovb"} (League One Volleyball Pro, 2025 onward), or
+\code{"aupvb"} (Athletes Unlimited Pro Volleyball, 2022 to 2025). \code{"au"} also
+works for \code{"aupvb"}.}
 
-\item{seasons}{An integer or vector of integers of seasons to fetch data for. Defaults to all available seasons.}
+\item{seasons}{An integer vector of seasons, or \code{NULL} (the default) for
+all available seasons. Requesting a season with no data gives a warning.}
 }
 \value{
-A data frame containing the team staff data for the specified seasons.\tabular{ll}{
+A tibble with one row per staff member per team per match.\tabular{ll}{
    Column Name \tab Type \cr
-   match_id \tab dbl \cr
-   season \tab dbl \cr
-   match_datetime \tab chr \cr
+   league \tab chr \cr
+   match_id \tab chr \cr
+   season \tab int \cr
+   team_involved \tab chr \cr
    team_name \tab chr \cr
+   team_code \tab chr \cr
    staff_type \tab chr \cr
-   full_name \tab chr \cr
    first_name \tab chr \cr
    last_name \tab chr \cr
-   league \tab chr \cr
+   full_name \tab chr \cr
 }
 }
 \description{
 Load cleaned team staff data from the volleydata repository.
 }
 \examples{
-try({load_team_staff("mlv", 2024)})
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+load_team_staff("mlv", 2024)
+\dontshow{\}) # examplesIf}
 }

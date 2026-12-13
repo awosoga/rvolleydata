@@ -7,47 +7,46 @@
 load_player_info(league = NULL, seasons = NULL)
 }
 \arguments{
-\item{league}{A string specifying which of "mlv", "lovb", or "au" to load data for.}
+\item{league}{A string, case ignored: \code{"mlv"} (Major League Volleyball,
+2024 onward), \code{"lovb"} (League One Volleyball Pro, 2025 onward), or
+\code{"aupvb"} (Athletes Unlimited Pro Volleyball, 2022 to 2025). \code{"au"} also
+works for \code{"aupvb"}.}
 
-\item{seasons}{An integer or vector of integers of seasons to fetch data for. Defaults to all available seasons.}
+\item{seasons}{An integer vector of seasons, or \code{NULL} (the default) for
+all available seasons. Requesting a season with no data gives a warning.}
 }
 \value{
-A data frame containing the player info data for the specified seasons.\tabular{ll}{
+A tibble with one row per player per match, for the active roster
+and the reserves. \code{player_photo_url} and \code{team_logo_url} link to the
+player's headshot and the team's logo, where the league publishes one.\tabular{ll}{
    Column Name \tab Type \cr
-   match_id \tab int \cr
+   league \tab chr \cr
+   match_id \tab chr \cr
    season \tab int \cr
-   match_datetime \tab chr \cr
-   player_id \tab int \cr
-   player_name \tab chr \cr
+   team_involved \tab chr \cr
+   team_name \tab chr \cr
+   team_code \tab chr \cr
+   team_short_name \tab chr \cr
+   player_id \tab chr \cr
    first_name \tab chr \cr
    last_name \tab chr \cr
    jersey_number \tab int \cr
-   primary_position \tab int \cr
-   roster_status \tab chr \cr
+   primary_position \tab chr \cr
    is_foreign \tab lgl \cr
-   is_confederation \tab lgl \cr
    is_captain \tab lgl \cr
    is_libero \tab lgl \cr
-   set_1_is_starter \tab lgl \cr
-   set_1_starting_position \tab int \cr
-   set_2_is_starter \tab lgl \cr
-   set_2_starting_position \tab int \cr
-   set_3_is_starter \tab lgl \cr
-   set_3_starting_position \tab int \cr
-   set_4_is_starter \tab lgl \cr
-   set_4_starting_position \tab int \cr
-   set_5_is_starter \tab lgl \cr
-   set_5_starting_position \tab int \cr
-   team_name \tab chr \cr
-   team_short_name \tab chr \cr
-   team_code \tab chr \cr
+   roster_status \tab chr \cr
+   player_name \tab chr \cr
+   player_photo_url \tab chr \cr
+   team_logo_url \tab chr \cr
    team_color \tab chr \cr
-   league \tab chr \cr
 }
 }
 \description{
 Load cleaned player info from the volleydata repository.
 }
 \examples{
-try({load_player_info("mlv", 2024)})
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+load_player_info("mlv", 2024)
+\dontshow{\}) # examplesIf}
 }

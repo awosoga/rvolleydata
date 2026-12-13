@@ -7,88 +7,57 @@
 load_events_log(league = NULL, seasons = NULL)
 }
 \arguments{
-\item{league}{A string specifying which of "mlv", "lovb", or "au" to load data for.}
+\item{league}{A string, case ignored: \code{"mlv"} (Major League Volleyball,
+2024 onward), \code{"lovb"} (League One Volleyball Pro, 2025 onward), or
+\code{"aupvb"} (Athletes Unlimited Pro Volleyball, 2022 to 2025). \code{"au"} also
+works for \code{"aupvb"}.}
 
-\item{seasons}{An integer or vector of integers of seasons to fetch data for. Defaults to all available seasons.}
+\item{seasons}{An integer vector of seasons, or \code{NULL} (the default) for
+all available seasons. Requesting a season with no data gives a warning.}
 }
 \value{
-A data frame containing the events log data for the specified seasons.\tabular{ll}{
+A tibble with one row per match event. One event can hold more than
+one \code{event_type}, such as a rally and the libero swap after it, which then
+share an \code{event_number}. A \code{newLibero} event has a row per libero named.\tabular{ll}{
    Column Name \tab Type \cr
-   match_id \tab int \cr
+   league \tab chr \cr
+   match_id \tab chr \cr
    season \tab int \cr
-   match_datetime \tab chr \cr
-   opening_set_coin_toss_winner \tab chr \cr
-   opening_set_serving_team \tab chr \cr
-   opening_set_left_side_team \tab chr \cr
-   deciding_set_coin_toss_winner \tab chr \cr
-   deciding_set_serving_team \tab chr \cr
-   deciding_set_left_side_team \tab chr \cr
-   set \tab int \cr
-   set_start_time \tab chr \cr
-   set_end_time \tab chr \cr
-   set_duration \tab int \cr
-   set_final_home_score \tab int \cr
-   set_final_away_score \tab int \cr
-   home_team_starter_position_1 \tab int \cr
-   home_team_starter_position_2 \tab int \cr
-   home_team_starter_position_3 \tab int \cr
-   home_team_starter_position_4 \tab int \cr
-   home_team_starter_position_5 \tab int \cr
-   home_team_starter_position_6 \tab int \cr
-   away_team_starter_position_1 \tab int \cr
-   away_team_starter_position_2 \tab int \cr
-   away_team_starter_position_3 \tab int \cr
-   away_team_starter_position_4 \tab int \cr
-   away_team_starter_position_5 \tab int \cr
-   away_team_starter_position_6 \tab int \cr
+   set_number \tab int \cr
+   event_number \tab int \cr
    event_type \tab chr \cr
-   event_time \tab chr \cr
-   libero_enters \tab lgl \cr
+   event_time \tab dttm \cr
+   event_end_time \tab dttm \cr
    team_involved \tab chr \cr
-   libero_jersey_number \tab int \cr
-   libero_substitute_jersey_number \tab int \cr
-   rally_start_time \tab chr \cr
-   rally_end_time \tab chr \cr
-   rally_point_winner \tab chr \cr
-   substitute_in_jersey_number \tab int \cr
-   substitute_out_jersey_number \tab int \cr
-   challenge_approved \tab chr \cr
+   player_id \tab chr \cr
+   jersey_number \tab int \cr
+   player_in_id \tab chr \cr
+   player_in_jersey_number \tab int \cr
+   player_out_id \tab chr \cr
+   player_out_jersey_number \tab int \cr
+   staff_type \tab chr \cr
+   point_winner \tab chr \cr
+   is_verified \tab lgl \cr
+   is_super_point \tab lgl \cr
+   super_point_team \tab chr \cr
+   is_libero \tab lgl \cr
+   is_exceptional_substitution \tab lgl \cr
+   is_approved \tab lgl \cr
+   sanction_type \tab chr \cr
    challenge_reason \tab chr \cr
    challenge_method \tab chr \cr
    challenge_response \tab chr \cr
-   challenge_at_home_score \tab dbl \cr
-   challenge_at_away_score \tab dbl \cr
    challenge_score_change \tab chr \cr
-   serving_team \tab chr \cr
-   current_home_score \tab dbl \cr
-   current_away_score \tab dbl \cr
-   home_team_p1 \tab dbl \cr
-   home_team_p2 \tab dbl \cr
-   home_team_p3 \tab dbl \cr
-   home_team_p4 \tab dbl \cr
-   home_team_p5 \tab dbl \cr
-   home_team_p6 \tab dbl \cr
-   away_team_p1 \tab dbl \cr
-   away_team_p2 \tab dbl \cr
-   away_team_p3 \tab dbl \cr
-   away_team_p4 \tab dbl \cr
-   away_team_p5 \tab dbl \cr
-   away_team_p6 \tab dbl \cr
-   verified_time \tab chr \cr
-   verified_method \tab chr \cr
-   sanction_type \tab chr \cr
-   sanction_remark \tab dbl \cr
-   sanction_staff_role \tab chr \cr
-   staff_first_name \tab chr \cr
-   staff_last_name \tab chr \cr
-   staff_type \tab chr \cr
-   is_exceptional \tab chr \cr
-   league \tab chr \cr
+   challenge_requested_time \tab dttm \cr
+   home_score \tab int \cr
+   away_score \tab int \cr
 }
 }
 \description{
 Load cleaned events log data from the volleydata repository.
 }
 \examples{
-\donttest{try({load_events_log("mlv", 2024)})}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+load_events_log("mlv", 2024)
+\dontshow{\}) # examplesIf}
 }
