@@ -7,16 +7,20 @@
 load_team_boxscore(league = NULL, seasons = NULL)
 }
 \arguments{
-\item{league}{A string specifying which of "mlv", "lovb", or "au" to load data for.}
+\item{league}{A string, case ignored: \code{"mlv"} (Major League Volleyball,
+2024 onward), \code{"lovb"} (League One Volleyball Pro, 2025 onward), or
+\code{"aupvb"} (Athletes Unlimited Pro Volleyball, 2022 to 2025). \code{"au"} also
+works for \code{"aupvb"}.}
 
-\item{seasons}{An integer or vector of integers of seasons to fetch data for. Defaults to all available seasons.}
+\item{seasons}{An integer vector of seasons, or \code{NULL} (the default) for
+all available seasons. Requesting a season with no data gives a warning.}
 }
 \value{
-A data frame containing team boxscore data for the specified seasons.\tabular{ll}{
+A tibble with one row per team per set.\tabular{ll}{
    Column Name \tab Type \cr
-   match_id \tab int \cr
+   league \tab chr \cr
+   match_id \tab chr \cr
    season \tab int \cr
-   match_datetime \tab chr \cr
    team_involved \tab chr \cr
    team_name \tab chr \cr
    set_number \tab int \cr
@@ -27,6 +31,7 @@ A data frame containing team boxscore data for the specified seasons.\tabular{ll
    attack_attempts \tab int \cr
    attack_errors \tab int \cr
    attack_kills \tab int \cr
+   spike_hp \tab int \cr
    attack_success_ratio \tab dbl \cr
    attack_efficiency \tab dbl \cr
    receptions \tab int \cr
@@ -35,19 +40,18 @@ A data frame containing team boxscore data for the specified seasons.\tabular{ll
    perfect_reception_ratio \tab dbl \cr
    block_points \tab int \cr
    block_touches \tab int \cr
-   earned_points \tab int \cr
-   net_points \tab int \cr
-   assists \tab int \cr
    successful_digs \tab int \cr
-   id \tab chr \cr
-   spike_hp \tab int \cr
+   assists \tab int \cr
+   earned_points \tab int \cr
    points \tab int \cr
-   league \tab chr \cr
+   net_points \tab int \cr
 }
 }
 \description{
 Load cleaned team boxscore data from the volleydata repository.
 }
 \examples{
-try({load_team_boxscore("mlv", 2024)})
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+load_team_boxscore("mlv", 2024)
+\dontshow{\}) # examplesIf}
 }

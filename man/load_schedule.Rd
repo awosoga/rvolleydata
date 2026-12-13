@@ -7,31 +7,39 @@
 load_schedule(league = NULL, seasons = NULL)
 }
 \arguments{
-\item{league}{A string specifying which of "mlv", "lovb", or "au" to load data for.}
+\item{league}{A string, case ignored: \code{"mlv"} (Major League Volleyball,
+2024 onward), \code{"lovb"} (League One Volleyball Pro, 2025 onward), or
+\code{"aupvb"} (Athletes Unlimited Pro Volleyball, 2022 to 2025). \code{"au"} also
+works for \code{"aupvb"}.}
 
-\item{seasons}{An integer or vector of integers of seasons to fetch data for. Defaults to all available seasons.
-
-\if{html}{\out{<div class="sourceCode">}}\preformatted{           All years must be 2022 or later.
-}\if{html}{\out{</div>}}}
+\item{seasons}{An integer vector of seasons, or \code{NULL} (the default) for
+all available seasons. Requesting a season with no data gives a warning.}
 }
 \value{
-\tabular{ll}{
+A tibble with one row per match.\tabular{ll}{
    Column Name \tab Type \cr
+   league \tab chr \cr
    season \tab int \cr
-   date \tab chr \cr
+   match_id \tab chr \cr
+   parent_match_id (lovb and aupvb) \tab chr \cr
+   start_time_utc \tab dttm \cr
+   game_type \tab chr \cr
+   venue_name \tab chr \cr
+   home_team_id \tab chr \cr
+   away_team_id \tab chr \cr
    home_team \tab chr \cr
    away_team \tab chr \cr
    home_team_set_wins \tab int \cr
    away_team_set_wins \tab int \cr
-   result \tab chr \cr
-   match_id \tab int \cr
-   phase \tab chr \cr
-   league \tab chr \cr
+   is_neutral_site \tab lgl \cr
+   status \tab chr \cr
 }
 }
 \description{
 Load cleaned schedule data from the volleydata repository.
 }
 \examples{
-try({load_schedule("mlv", 2024)})
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+load_schedule("mlv", 2024)
+\dontshow{\}) # examplesIf}
 }

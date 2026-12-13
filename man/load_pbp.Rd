@@ -2,38 +2,45 @@
 % Please edit documentation in R/get_data.R
 \name{load_pbp}
 \alias{load_pbp}
-\title{Load cleaned play-by-play data form the volleydata repository.}
+\title{Load cleaned play-by-play data from the volleydata repository.}
 \usage{
 load_pbp(league = NULL, seasons = NULL)
 }
 \arguments{
-\item{league}{A string specifying which of "mlv", "lovb", or "au" to load data for.}
+\item{league}{A string, case ignored: \code{"mlv"} (Major League Volleyball,
+2024 onward), \code{"lovb"} (League One Volleyball Pro, 2025 onward), or
+\code{"aupvb"} (Athletes Unlimited Pro Volleyball, 2022 to 2025). \code{"au"} also
+works for \code{"aupvb"}.}
 
-\item{seasons}{An integer or vector of integers of seasons to fetch data for. Defaults to all available seasons.}
+\item{seasons}{An integer vector of seasons, or \code{NULL} (the default) for
+all available seasons. Requesting a season with no data gives a warning.}
 }
 \value{
-A data frame containing the play-by-play data for the specified seasons.\tabular{ll}{
+A tibble with one row per touch.\tabular{ll}{
    Column Name \tab Type \cr
-   match_id \tab int \cr
+   league \tab chr \cr
+   match_id \tab chr \cr
    season \tab int \cr
-   match_datetime \tab chr \cr
-   home_team_name \tab chr \cr
-   away_team_name \tab chr \cr
+   set_number \tab int \cr
+   point_number \tab int \cr
+   play_number \tab int \cr
    team_involved \tab chr \cr
+   player_id \tab chr \cr
    jersey_number \tab int \cr
    action \tab chr \cr
+   action_name \tab chr \cr
    outcome \tab chr \cr
-   set \tab int \cr
-   point_number \tab int \cr
    point_winner \tab chr \cr
    home_score \tab int \cr
    away_score \tab int \cr
-   rally_length \tab int \cr
+   serve_speed_ms \tab dbl \cr
 }
 }
 \description{
-Load cleaned play-by-play data form the volleydata repository.
+Load cleaned play-by-play data from the volleydata repository.
 }
 \examples{
-\donttest{try({load_pbp("mlv", 2024)})}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+load_pbp("mlv", 2024)
+\dontshow{\}) # examplesIf}
 }

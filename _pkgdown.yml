@@ -10,6 +10,7 @@ reference:
   - load_pbp
   - load_player_info
   - load_schedule
+  - load_sets
   - load_team_staff
   - load_player_boxscore
   - load_team_boxscore
