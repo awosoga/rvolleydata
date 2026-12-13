@@ -12,7 +12,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/awosoga/rvolleydata/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/awosoga/rvolleydata/blob/v3.0.0/DESCRIPTION)
 
 Awosoga D, Chow M, Du R (2026). *rvolleydata: Extract Data from
 Professional Volleyball Leagues in North America*. R package version
