@@ -12,45 +12,36 @@ load_officials(league = NULL, seasons = NULL)
 
 - league:
 
-  A string specifying which of "mlv", "lovb", or "au" to load data for.
+  A string, case ignored: `"mlv"` (Major League Volleyball, 2024
+  onward), `"lovb"` (League One Volleyball Pro, 2025 onward), or
+  `"aupvb"` (Athletes Unlimited Pro Volleyball, 2022 to 2025). `"au"`
+  also works for `"aupvb"`.
 
 - seasons:
 
-  An integer or vector of integers of seasons to fetch data for.
-  Defaults to all available seasons.
+  An integer vector of seasons, or `NULL` (the default) for all
+  available seasons. Requesting a season with no data gives a warning.
 
 ## Value
+
+A tibble with one row per official per match.
 
 |                |      |
 |----------------|------|
 | Column Name    | Type |
-| match_id       | int  |
+| league         | chr  |
+| match_id       | chr  |
 | season         | int  |
-| match_datetime | chr  |
 | officials_type | chr  |
-| full_name      | chr  |
 | first_name     | chr  |
 | last_name      | chr  |
 | level          | chr  |
-| league         | chr  |
+| full_name      | chr  |
 
 ## Examples
 
 ``` r
-try({load_officials("mlv", 2024)})
-#> # A tibble: 375 × 9
-#>    match_id season match_datetime      officials_type full_name       first_name
-#>       <dbl>  <dbl> <dttm>              <chr>          <chr>           <chr>     
-#>  1  2125268   2024 2024-01-26 00:00:00 referee1       Michelle Prater Michelle  
-#>  2  2125268   2024 2024-01-26 00:00:00 referee2       Devonie McLarty Devonie   
-#>  3  2125268   2024 2024-01-26 00:00:00 scorer1        Henry Yun Ping… Henry Yun…
-#>  4  2125268   2024 2024-01-26 00:00:00 scorer2        Jeff TerMolen   Jeff      
-#>  5  2125270   2024 2024-02-02 00:00:00 referee1       Michelle Prater Michelle  
-#>  6  2125270   2024 2024-02-02 00:00:00 referee2       Suzanne Lowery  Suzanne   
-#>  7  2125270   2024 2024-02-02 00:00:00 scorer1        April  Carroll  April     
-#>  8  2125270   2024 2024-02-02 00:00:00 scorer2        Alaina Smith W… Alaina    
-#>  9  2125271   2024 2024-02-04 00:00:00 referee1       Michelle Prater Michelle  
-#> 10  2125271   2024 2024-02-04 00:00:00 referee2       William Stanley William   
-#> # ℹ 365 more rows
-#> # ℹ 3 more variables: last_name <chr>, level <chr>, league <chr>
+if (FALSE) { # interactive()
+load_officials("mlv", 2024)
+}
 ```

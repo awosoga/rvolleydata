@@ -4,7 +4,7 @@ The goal of `rvolleydata` is to help people access clean and tidy data
 from [League One Volleyball Pro (LOVB)](https://www.lovb.com/),
 [Athletes Unlimited Pro Volleyball
 (AU)](https://auprosports.com/volleyball/), and [Major League Volleyball
-(MLV)](https://provolleyball.com/) leagues.
+(MLV)](https://mlvb.com/) leagues.
 
 ## Installations
 

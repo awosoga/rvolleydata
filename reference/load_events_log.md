@@ -12,113 +12,61 @@ load_events_log(league = NULL, seasons = NULL)
 
 - league:
 
-  A string specifying which of "mlv", "lovb", or "au" to load data for.
+  A string, case ignored: `"mlv"` (Major League Volleyball, 2024
+  onward), `"lovb"` (League One Volleyball Pro, 2025 onward), or
+  `"aupvb"` (Athletes Unlimited Pro Volleyball, 2022 to 2025). `"au"`
+  also works for `"aupvb"`.
 
 - seasons:
 
-  An integer or vector of integers of seasons to fetch data for.
-  Defaults to all available seasons.
+  An integer vector of seasons, or `NULL` (the default) for all
+  available seasons. Requesting a season with no data gives a warning.
 
 ## Value
 
-A data frame containing the events log data for the specified seasons.
+A tibble with one row per match event. One event can hold more than one
+`event_type`, such as a rally and the libero swap after it, which then
+share an `event_number`. A `newLibero` event has a row per libero named.
 
-|                                 |      |
-|---------------------------------|------|
-| Column Name                     | Type |
-| match_id                        | int  |
-| season                          | int  |
-| match_datetime                  | chr  |
-| opening_set_coin_toss_winner    | chr  |
-| opening_set_serving_team        | chr  |
-| opening_set_left_side_team      | chr  |
-| deciding_set_coin_toss_winner   | chr  |
-| deciding_set_serving_team       | chr  |
-| deciding_set_left_side_team     | chr  |
-| set                             | int  |
-| set_start_time                  | chr  |
-| set_end_time                    | chr  |
-| set_duration                    | int  |
-| set_final_home_score            | int  |
-| set_final_away_score            | int  |
-| home_team_starter_position_1    | int  |
-| home_team_starter_position_2    | int  |
-| home_team_starter_position_3    | int  |
-| home_team_starter_position_4    | int  |
-| home_team_starter_position_5    | int  |
-| home_team_starter_position_6    | int  |
-| away_team_starter_position_1    | int  |
-| away_team_starter_position_2    | int  |
-| away_team_starter_position_3    | int  |
-| away_team_starter_position_4    | int  |
-| away_team_starter_position_5    | int  |
-| away_team_starter_position_6    | int  |
-| event_type                      | chr  |
-| event_time                      | chr  |
-| libero_enters                   | lgl  |
-| team_involved                   | chr  |
-| libero_jersey_number            | int  |
-| libero_substitute_jersey_number | int  |
-| rally_start_time                | chr  |
-| rally_end_time                  | chr  |
-| rally_point_winner              | chr  |
-| substitute_in_jersey_number     | int  |
-| substitute_out_jersey_number    | int  |
-| challenge_approved              | chr  |
-| challenge_reason                | chr  |
-| challenge_method                | chr  |
-| challenge_response              | chr  |
-| challenge_at_home_score         | dbl  |
-| challenge_at_away_score         | dbl  |
-| challenge_score_change          | chr  |
-| serving_team                    | chr  |
-| current_home_score              | dbl  |
-| current_away_score              | dbl  |
-| home_team_p1                    | dbl  |
-| home_team_p2                    | dbl  |
-| home_team_p3                    | dbl  |
-| home_team_p4                    | dbl  |
-| home_team_p5                    | dbl  |
-| home_team_p6                    | dbl  |
-| away_team_p1                    | dbl  |
-| away_team_p2                    | dbl  |
-| away_team_p3                    | dbl  |
-| away_team_p4                    | dbl  |
-| away_team_p5                    | dbl  |
-| away_team_p6                    | dbl  |
-| verified_time                   | chr  |
-| verified_method                 | chr  |
-| sanction_type                   | chr  |
-| sanction_remark                 | dbl  |
-| sanction_staff_role             | chr  |
-| staff_first_name                | chr  |
-| staff_last_name                 | chr  |
-| staff_type                      | chr  |
-| is_exceptional                  | chr  |
-| league                          | chr  |
+|                             |      |
+|-----------------------------|------|
+| Column Name                 | Type |
+| league                      | chr  |
+| match_id                    | chr  |
+| season                      | int  |
+| set_number                  | int  |
+| event_number                | int  |
+| event_type                  | chr  |
+| event_time                  | dttm |
+| event_end_time              | dttm |
+| team_involved               | chr  |
+| player_id                   | chr  |
+| jersey_number               | int  |
+| player_in_id                | chr  |
+| player_in_jersey_number     | int  |
+| player_out_id               | chr  |
+| player_out_jersey_number    | int  |
+| staff_type                  | chr  |
+| point_winner                | chr  |
+| is_verified                 | lgl  |
+| is_super_point              | lgl  |
+| super_point_team            | chr  |
+| is_libero                   | lgl  |
+| is_exceptional_substitution | lgl  |
+| is_approved                 | lgl  |
+| sanction_type               | chr  |
+| challenge_reason            | chr  |
+| challenge_method            | chr  |
+| challenge_response          | chr  |
+| challenge_score_change      | chr  |
+| challenge_requested_time    | dttm |
+| home_score                  | int  |
+| away_score                  | int  |
 
 ## Examples
 
 ``` r
-try({load_events_log("mlv", 2024)})
-#> # A tibble: 25,558 × 78
-#>    match_id season match_datetime      opening_set_coin_toss_winner
-#>       <dbl>  <dbl> <dttm>              <chr>                       
-#>  1  2125309   2024 2024-03-24 23:00:00 away                        
-#>  2  2125309   2024 2024-03-24 23:00:00 away                        
-#>  3  2125309   2024 2024-03-24 23:00:00 away                        
-#>  4  2125309   2024 2024-03-24 23:00:00 away                        
-#>  5  2125309   2024 2024-03-24 23:00:00 away                        
-#>  6  2125309   2024 2024-03-24 23:00:00 away                        
-#>  7  2125309   2024 2024-03-24 23:00:00 away                        
-#>  8  2125309   2024 2024-03-24 23:00:00 away                        
-#>  9  2125309   2024 2024-03-24 23:00:00 away                        
-#> 10  2125309   2024 2024-03-24 23:00:00 away                        
-#> # ℹ 25,548 more rows
-#> # ℹ 74 more variables: opening_set_serving_team <chr>,
-#> #   opening_set_left_side_team <chr>, set <dbl>, set_start_time <dttm>,
-#> #   set_end_time <dttm>, set_duration <dbl>, set_final_home_score <dbl>,
-#> #   set_final_away_score <dbl>, home_team_starter_position_1 <dbl>,
-#> #   home_team_starter_position_2 <dbl>, home_team_starter_position_3 <dbl>,
-#> #   home_team_starter_position_4 <dbl>, home_team_starter_position_5 <dbl>, …
+if (FALSE) { # interactive()
+load_events_log("mlv", 2024)
+}
 ```

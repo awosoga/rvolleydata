@@ -12,72 +12,50 @@ load_player_info(league = NULL, seasons = NULL)
 
 - league:
 
-  A string specifying which of "mlv", "lovb", or "au" to load data for.
+  A string, case ignored: `"mlv"` (Major League Volleyball, 2024
+  onward), `"lovb"` (League One Volleyball Pro, 2025 onward), or
+  `"aupvb"` (Athletes Unlimited Pro Volleyball, 2022 to 2025). `"au"`
+  also works for `"aupvb"`.
 
 - seasons:
 
-  An integer or vector of integers of seasons to fetch data for.
-  Defaults to all available seasons.
+  An integer vector of seasons, or `NULL` (the default) for all
+  available seasons. Requesting a season with no data gives a warning.
 
 ## Value
 
-A data frame containing the player info data for the specified seasons.
+A tibble with one row per player per match, for the active roster and
+the reserves. `player_photo_url` and `team_logo_url` link to the
+player's headshot and the team's logo, where the league publishes one.
 
-|                         |      |
-|-------------------------|------|
-| Column Name             | Type |
-| match_id                | int  |
-| season                  | int  |
-| match_datetime          | chr  |
-| player_id               | int  |
-| player_name             | chr  |
-| first_name              | chr  |
-| last_name               | chr  |
-| jersey_number           | int  |
-| primary_position        | int  |
-| roster_status           | chr  |
-| is_foreign              | lgl  |
-| is_confederation        | lgl  |
-| is_captain              | lgl  |
-| is_libero               | lgl  |
-| set_1_is_starter        | lgl  |
-| set_1_starting_position | int  |
-| set_2_is_starter        | lgl  |
-| set_2_starting_position | int  |
-| set_3_is_starter        | lgl  |
-| set_3_starting_position | int  |
-| set_4_is_starter        | lgl  |
-| set_4_starting_position | int  |
-| set_5_is_starter        | lgl  |
-| set_5_starting_position | int  |
-| team_name               | chr  |
-| team_short_name         | chr  |
-| team_code               | chr  |
-| team_color              | chr  |
-| league                  | chr  |
+|                  |      |
+|------------------|------|
+| Column Name      | Type |
+| league           | chr  |
+| match_id         | chr  |
+| season           | int  |
+| team_involved    | chr  |
+| team_name        | chr  |
+| team_code        | chr  |
+| team_short_name  | chr  |
+| player_id        | chr  |
+| first_name       | chr  |
+| last_name        | chr  |
+| jersey_number    | int  |
+| primary_position | chr  |
+| is_foreign       | lgl  |
+| is_captain       | lgl  |
+| is_libero        | lgl  |
+| roster_status    | chr  |
+| player_name      | chr  |
+| player_photo_url | chr  |
+| team_logo_url    | chr  |
+| team_color       | chr  |
 
 ## Examples
 
 ``` r
-try({load_player_info("mlv", 2024)})
-#> # A tibble: 2,418 × 29
-#>    match_id season match_datetime      player_id player_name          first_name
-#>       <dbl>  <dbl> <dttm>              <chr>     <chr>                <chr>     
-#>  1  2125267   2024 2024-01-25 01:00:00 2130330   Natalia Valentin-An… Natalia   
-#>  2  2125267   2024 2024-01-25 01:00:00 2130314   Sydney Hilley        Sydney    
-#>  3  2125267   2024 2024-01-25 01:00:00 2130327   Kendall White        Kendall   
-#>  4  2125267   2024 2024-01-25 01:00:00 2130317   Brooke Nuneviller    Brooke    
-#>  5  2125267   2024 2024-01-25 01:00:00 2130312   Tori Dixon           Tori      
-#>  6  2125267   2024 2024-01-25 01:00:00 2130329   Gina Prososki        Gina      
-#>  7  2125267   2024 2024-01-25 01:00:00 2130320   Jess Schaben-Lansman Jess      
-#>  8  2125267   2024 2024-01-25 01:00:00 2130332   Paige Briggs         Paige     
-#>  9  2125267   2024 2024-01-25 01:00:00 2130319   Nia Reed             Nia       
-#> 10  2125267   2024 2024-01-25 01:00:00 2130316   Allison Mayfield     Allison   
-#> # ℹ 2,408 more rows
-#> # ℹ 23 more variables: last_name <chr>, jersey_number <dbl>,
-#> #   primary_position <dbl>, roster_status <chr>, is_foreign <lgl>,
-#> #   is_confederation <lgl>, is_captain <lgl>, is_libero <lgl>,
-#> #   set_1_is_starter <lgl>, set_1_starting_position <dbl>,
-#> #   set_2_is_starter <lgl>, set_2_starting_position <dbl>,
-#> #   set_3_is_starter <lgl>, set_3_starting_position <dbl>, …
+if (FALSE) { # interactive()
+load_player_info("mlv", 2024)
+}
 ```

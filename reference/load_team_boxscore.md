@@ -12,23 +12,26 @@ load_team_boxscore(league = NULL, seasons = NULL)
 
 - league:
 
-  A string specifying which of "mlv", "lovb", or "au" to load data for.
+  A string, case ignored: `"mlv"` (Major League Volleyball, 2024
+  onward), `"lovb"` (League One Volleyball Pro, 2025 onward), or
+  `"aupvb"` (Athletes Unlimited Pro Volleyball, 2022 to 2025). `"au"`
+  also works for `"aupvb"`.
 
 - seasons:
 
-  An integer or vector of integers of seasons to fetch data for.
-  Defaults to all available seasons.
+  An integer vector of seasons, or `NULL` (the default) for all
+  available seasons. Requesting a season with no data gives a warning.
 
 ## Value
 
-A data frame containing team boxscore data for the specified seasons.
+A tibble with one row per team per set.
 
 |                          |      |
 |--------------------------|------|
 | Column Name              | Type |
-| match_id                 | int  |
+| league                   | chr  |
+| match_id                 | chr  |
 | season                   | int  |
-| match_datetime           | chr  |
 | team_involved            | chr  |
 | team_name                | chr  |
 | set_number               | int  |
@@ -39,6 +42,7 @@ A data frame containing team boxscore data for the specified seasons.
 | attack_attempts          | int  |
 | attack_errors            | int  |
 | attack_kills             | int  |
+| spike_hp                 | int  |
 | attack_success_ratio     | dbl  |
 | attack_efficiency        | dbl  |
 | receptions               | int  |
@@ -47,37 +51,16 @@ A data frame containing team boxscore data for the specified seasons.
 | perfect_reception_ratio  | dbl  |
 | block_points             | int  |
 | block_touches            | int  |
-| earned_points            | int  |
-| net_points               | int  |
-| assists                  | int  |
 | successful_digs          | int  |
-| id                       | chr  |
-| spike_hp                 | int  |
+| assists                  | int  |
+| earned_points            | int  |
 | points                   | int  |
-| league                   | chr  |
+| net_points               | int  |
 
 ## Examples
 
 ``` r
-try({load_team_boxscore("mlv", 2024)})
-#> # A tibble: 694 × 29
-#>    match_id season match_datetime      team_involved team_name set_number serves
-#>       <dbl>  <dbl> <dttm>              <chr>         <chr>          <dbl>  <dbl>
-#>  1  2125267   2024 2024-01-25 01:00:00 home          Omaha Su…          1     25
-#>  2  2125267   2024 2024-01-25 01:00:00 home          Omaha Su…          2     23
-#>  3  2125267   2024 2024-01-25 01:00:00 home          Omaha Su…          3     25
-#>  4  2125267   2024 2024-01-25 01:00:00 home          Omaha Su…          4     25
-#>  5  2125267   2024 2024-01-25 01:00:00 home          Omaha Su…          5     14
-#>  6  2125267   2024 2024-01-25 01:00:00 away          Atlanta …          1     25
-#>  7  2125267   2024 2024-01-25 01:00:00 away          Atlanta …          2     25
-#>  8  2125267   2024 2024-01-25 01:00:00 away          Atlanta …          3     17
-#>  9  2125267   2024 2024-01-25 01:00:00 away          Atlanta …          4     20
-#> 10  2125267   2024 2024-01-25 01:00:00 away          Atlanta …          5     14
-#> # ℹ 684 more rows
-#> # ℹ 22 more variables: serve_errors <dbl>, serve_aces <dbl>,
-#> #   serve_efficiency <dbl>, attack_attempts <dbl>, attack_errors <dbl>,
-#> #   attack_kills <dbl>, attack_success_ratio <dbl>, attack_efficiency <dbl>,
-#> #   receptions <dbl>, reception_errors <dbl>, positive_reception_ratio <dbl>,
-#> #   perfect_reception_ratio <dbl>, block_points <dbl>, block_touches <dbl>,
-#> #   earned_points <dbl>, net_points <dbl>, assists <dbl>, …
+if (FALSE) { # interactive()
+load_team_boxscore("mlv", 2024)
+}
 ```
